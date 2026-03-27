@@ -1,0 +1,354 @@
+/* Netflix-inspired styles */
+* {
+  /* Includes padding and border in element's total width and height */
+  box-sizing: border-box;
+  /* Removes default margin */
+  margin: 0;
+  /* Removes default padding */
+  padding: 0;
+}
+
+:root {
+  /* Defines custom properties for consistent colors */
+  --netflix-black: #0a0a0a;
+  --netflix-dark-gray: #222;
+  --netflix-red: #e50914;
+  --netflix-white: #fcf7f7;
+  --netflix-light-gray: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+.light-mode {
+  /* Light mode color overrides */
+  --netflix-black: #ffffff;
+  --netflix-dark-gray: #f0f0f0;
+  --netflix-red: #e50914;
+  --netflix-white: #000000;
+  --netflix-light-gray: #666666;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  /* Creates a radial gradient background mimicking Netflix's dark theme */
+  background: radial-gradient(circle at 10% 20%, #222 0%, var(--netflix-black) 40%, #111111 100%);
+  /* Sets text color to white */
+  color: var(--netflix-white);
+  /* Specifies font family for a clean look */
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  /* Ensures body takes at least full viewport height */
+  min-height: 100vh;
+  /* Sets line height for better readability */
+  line-height: 1.4;
+}
+.light-mode body {
+  /* Solid light background for light mode */
+  background: var(--netflix-black);
+}
+header {
+  /* Uses flexbox for layout */
+  display: flex;
+  /* Centers items vertically */
+  align-items: center;
+  /* Spaces items with header title on left and potential menu on right */
+  justify-content: space-between;
+  /* Adds padding around header content */
+  padding: 20px 32px;
+  /* Applies a semi-transparent gradient background */
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.92), rgba(20, 20, 20, 0.8));
+  /* Makes header stick to top on scroll */
+  position: sticky;
+  /* Positions header at top */
+  top: 0;
+  /* Ensures header stays above other content */
+  z-index: 20;
+}
+
+.light-mode header {
+  /* Light mode header background */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 240, 0.9));
+}
+
+header h1 {
+  /* Sets font size for the title */
+  font-size: 1.5rem;
+  /* Makes font bold */
+  font-weight: 800;
+  /* Sets color to white */
+  color: var(--netflix-white);
+  /* Adds slight spacing between letters */
+  letter-spacing: 0.05em;
+}
+
+#theme-toggle {
+  /* Removes default button styles */
+  background: none;
+  border: none;
+  /* Sets font size for the icon */
+  font-size: 1.5rem;
+  /* Changes cursor to pointer */
+  cursor: pointer;
+  /* Sets color */
+  color: var(--netflix-white);
+  /* Adds smooth transitions */
+  transition: color 0.25s ease;
+}
+
+#theme-toggle:hover {
+  /* Changes color on hover */
+  color: var(--netflix-red);
+}
+
+main {
+  /* Uses flexbox for centering content */
+  display: flex;
+  /* Centers items vertically */
+  align-items: center;
+  /* Centers items horizontally */
+  justify-content: center;
+  /* Sets minimum height to fill viewport minus header/footer */
+  min-height: calc(100vh - 130px);
+  /* Adds padding around main content */
+  padding: 16px 24px;
+}
+
+section {
+  /* Limits width to 960px or 100% on smaller screens */
+  width: min(100%, 960px);
+  /* Centers text alignment */
+  text-align: center;
+}
+
+section h2 {
+  /* Adds margin below the heading */
+  margin-bottom: 26px;
+  /* Sets font size for the heading */
+  font-size: 2.4rem;
+  /* Makes font bold */
+  font-weight: 700;
+  /* Adds slight spacing between letters */
+  letter-spacing: 0.02em;
+}
+
+.profiles {
+  /* No display grid here, since it's the outer ul with one li */
+  list-style: none;
+}
+
+.profiles ul {
+  /* Uses CSS Grid for layout */
+  display: grid;
+  /* Creates responsive columns with minimum 160px width */
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  /* Sets gap between grid items */
+  gap: 18px;
+  list-style: none;
+
+}
+
+@media (min-width: 901px) {
+  .profiles ul {
+    /* Forces horizontal layout on screens larger than 900px */
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.profile {
+  /* Applies a gradient background to profile cards */
+  background: linear-gradient(180deg, #282828 0%, #222 100%);
+  /* Adds a subtle border */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Rounds the corners */
+  border-radius: 12px;
+  /* Adds padding inside the card */
+  padding: 18px;
+  /* Changes cursor to pointer on hover */
+  cursor: pointer;
+  /* Adds smooth transitions for hover effects */
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.light-mode .profile {
+  /* Light mode profile background */
+  background: white;
+  /* Light mode border */
+  border-color: #ddd;
+}
+
+.light-mode .profile:hover,
+.light-mode .profile:focus-within {
+  /* Changes border color on hover in light mode */
+  border-color: #999;
+}
+
+.profile:hover,
+.profile:focus-within {
+  /* Lifts the card on hover/focus */
+  transform: translateY(-5px);
+  /* Changes border color on hover */
+  border-color: rgba(255, 255, 255, 0.27);
+  /* Adds shadow for depth */
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+figure {
+  /* Removes default margin */
+  margin: 0;
+  /* Uses flexbox for vertical layout */
+  display: flex;
+  /* Stacks items vertically */
+  flex-direction: column;
+  /* Centers items horizontally */
+  align-items: center;
+}
+
+.profile img {
+  /* Sets width of profile images */
+  width: 92px;
+  /* Sets height of profile images */
+  height: 92px;
+  /* Makes images circular */
+  border-radius: 50%;
+  /* Ensures images cover the area without distortion */
+  object-fit: cover;
+  /* Adds a subtle border around images */
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  /* Adds shadow for depth */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.light-mode .profile img {
+  /* Light mode image border */
+  border-color: #ccc;
+  /* Light mode shadow */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+figcaption {
+  /* Adds margin above the caption */
+  margin-top: 10px;
+  /* Sets text color */
+  color: var(--netflix-white);
+  /* Makes font semi-bold */
+  font-weight: 600;
+  /* Sets font size */
+  font-size: 1rem;
+}
+
+.profile-link {
+  /* Removes default link underline */
+  text-decoration: none;
+  /* Inherits text color from parent */
+  color: inherit;
+  /* Makes link occupy full profile space */
+  display: flex;
+  /* Centers content vertically */
+  flex-direction: column;
+  /* Centers content horizontally */
+  align-items: center;
+  /* Removes focus outline default styling */
+  outline: none;
+}
+
+.profile-link:focus {
+  /* Adds subtle focus styling */
+  outline: 2px solid var(--netflix-red);
+  outline-offset: 2px;
+}
+
+footer {
+  /* Adds margin above footer */
+  margin-top: 28px;
+  /* Centers text alignment */
+  text-align: center;
+  /* Adds padding around footer content */
+  padding: 10px 14px 28px;
+  /* Sets text color to light gray */
+  color: var(--netflix-light-gray);
+  /* Sets font size */
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  header {
+    /* Reduces padding on small screens */
+    padding: 12px 16px;
+  
+  }
+
+  header h1 {
+    /* Reduces font size on small screens */
+    font-size: 1.25rem;
+  }
+
+  section h2 {
+    /* Reduces font size on small screens */
+    font-size: 1.8rem;
+  }
+
+  .profiles {
+    /* Reduces gap on small screens */
+    gap: 12px;
+  }
+
+  .profile {
+    /* Reduces padding on small screens */
+    padding: 14px;
+  }
+
+  .profile img {
+    /* Reduces image size on small screens */
+    width: 80px;
+    /* Reduces image size on small screens */
+    height: 80px;
+  }
+}
+
+/* Responsividade para tablets */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .profiles {
+    /* Ajusta colunas da grid para tablets */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    /* Aumenta o espaçamento entre perfis */
+    gap: 20px;
+  }
+
+  .profile img {
+    /* Aumenta o tamanho das imagens para tablets */
+    width: 100px;
+    height: 100px;
+  }
+
+  section h2 {
+    /* Ajusta o tamanho da fonte para tablets */
+    font-size: 2.6rem;
+  }
+}
+
+/* Responsividade para desktops grandes */
+@media (min-width: 1025px) {
+  header h1 {
+    /* Aumenta o tamanho da fonte do cabeçalho */
+    font-size: 2rem;
+  }
+
+  section h2 {
+    /* Aumenta o tamanho da fonte do título da seção */
+    font-size: 3rem;
+  }
+
+  .profiles {
+    /* Aumenta o espaçamento entre perfis */
+    gap: 24px;
+  }
+
+  .profile {
+    /* Aumenta o padding dos perfis */
+    padding: 24px;
+  }
+
+  .profile img {
+    /* Aumenta o tamanho das imagens */
+    width: 120px;
+    height: 120px;
+  }
+}
